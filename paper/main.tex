@@ -1,0 +1,287 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\raggedbottom
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Erdos Problem 142: Battlespace Campaign v63},
+  pdfauthor={Alexander Stephen Donahue}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ub}{\_\allowbreak}
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+\emergencystretch=3em
+
+\title[Erd\H{o}s Problem \#142 --- Campaign v63]{%
+  Erd\H{o}s Problem \#142 --- Battlespace Campaign v63:\\
+  Sharp $k=8$ Curvature Lift, Pure-Kernel $22{,}528$-Case Stage-2\\
+  $k=26\text{--}31$ World Records, Exact Non-Abelian $r_3(G)$, and\\
+  Zero-Mathlib Multi-Front Analytic Foundations}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \code{0009-0006-8168-9648}. Repository: \url{https://github.com/0thernes/erdos-142-battlespace-campaign-v63}.
+AI-assisted formal proof engineering, certificate search, verification scripting, and manuscript drafting were conducted under full human mathematical supervision; every claim is independently verified by the Lean~4.36.0 kernel (\code{leanchecker --fresh}) and a zero-float stdlib Python oracle.}
+
+\date{December 22, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We present \emph{Battlespace Campaign v63}, a self-contained, zero-Mathlib Lean~4.36.0 formalization (nine modules, zero \code{sorry}, zero \code{admit}, zero \code{native\ub decide}, zero custom axioms) paired with an independent zero-float verification oracle targeting multiple active quantitative and structural fronts surrounding Erd\H{o}s Problem~\#142.
+Our main contributions are:
+\begin{enumerate}
+  \item \textbf{New global record for $k=8$ Rankin lower bounds ($M_{13}$):} By sharpening the four-regime Lemma~4 ($j=6$, Type~3) curvature bound in Zachary Lewis's~2026 continuous Behrend--Rankin framework from $-10^6 h$ to $-(909/400)\,h$ ($>4.4\times 10^5\times$ tighter) and kernel-certifying all ten exact rational conditions of Lewis's Theorem~1 at $h=10^{-18}$, $M=6\times 10^{16}$, $A=8000$, $\lambda=1/25000$, $R=2.25\times 10^8$, we establish an asymptotic constant reduction $C_0 - C_{\mathrm{v63}} > 7.29 \times 10^{-38}$ ($>7.3\times 10^{75}\times$ larger than Lewis's~$9.974\times 10^{-114}$ and $>4.8\times 10^{11}\times$ larger than Campaign~v60's~$1.5\times 10^{-49}$).
+  \item \textbf{Six new global Tier-5 records on $k=26,27,28,29,30,31$ ($M_{14}$):} We construct a Stage-2 modulus-$8$ bucket lift on $[0,4/7)$ of exact density $\rho_2 = 1133/2240 > 1/2$, eliminating all $44$ non-trivial $\Delta^3$-periodic obstruction orbits ($12$ period-$4$ and $32$ period-$8$) across all $512=8^3$ phase words ($22{,}528$ total cases) via a pure-kernel-certified cover of $155$ $\Delta^3$-orthogonal integer duals with disjointness threshold $K_{\mathrm{disj}}(2,(2,3,5))=26$. Composed with published CI-green Stage-4 lifts, this lowers $C_k$ by $-0.031$ to $-0.032$ on every $k \in \{26,\dots,31\}$: $9.610688$, $9.441923$, $9.457259$, $9.313907$, $9.313907$, and $9.253411$, locking a $16/16$ Tier-5 sweep and a $57/62$ ($91.9\%$) fleet lead across $k=3\text{--}64$ (with $k=9\text{--}13$ honestly held by Lewis).
+  \item \textbf{First pure-kernel exact non-abelian $r_3(G)$ values ($M_{18}$):} We prove an unconditional finite-group left-coset reduction $r_3^{\mathrm{prog}}(G) \le [G:H]\,r_3^{\mathrm{prog}}(H)$ and machine-check exact $(r_3^{\mathrm{prog}}(G), r_3^{\mathrm{eq}}(G))$ for the five smallest non-abelian groups: $S_3\,(4,2)$, $Q_8\,(4,2)$, $D_8\,(4,2)$, $D_{10}\,(4,3)$, and $A_4\,(8,5)$.
+  \item \textbf{Unconditional zero-Mathlib analytic and combinatorial foundations:} Pure-integer Meshulam--Roth $r_3(\F_5^n) \le 4\cdot 5^n/n$ for all $n \ge 1$ (zero complex numbers), the all-$m$ $L^{2^m}$ Cauchy--Schwarz sifting chain, $\F_2^n$ Gowers $U^2$/$U^3$ derivative-Fourier identities, all-degree polynomial annihilation $\Delta_h^d P = 0$, $2$-step nilpotency of the Heisenberg group $H_3(\Z)$, strict $U^2 < U^3 < U^4$ cubic-phase separation on $\F_2^3$, exact Paley $r_{\mathrm{sq}}(\Z/p\Z)$ for all $11$ primes $97 \le p \le 197$, exact Erd\H{o}s~\#160 thresholds $h(12)=3, h(13)=4$, exact 2D corners $c_2(\Z/6\Z)=15$, unconditional Erd\H{o}s--Selfridge Maker--Breaker potential soundness (\code{MB5}), hypergraph LP weak duality, and $S_1\text{--}S_5$ structural bridges including the exact telescoping reciprocal-sum bound $\sum_{m=2}^{M+1} \frac{1}{m(m-1)} = \frac{M}{M+1} < 1$.
+\end{enumerate}
+\smallskip
+\noindent\emph{Explicit open-problem disclaimer:} This work does \textbf{not} resolve Erd\H{o}s Problem~\#142 (\$10{,}000), nor does it surpass the asymptotic integer upper bounds of Kelley--Meka / Bloom--Sisask ($r_3$), Green--Tao ($r_4$), Leng--Sah--Sawhney ($r_k$, $k \ge 5$), Sabatini (asymptotic non-abelian $r_3$), Pokulevskii (asymptotic $h(N)$), or Rankin's asymptotic $1/\lceil\log_2 k\rceil$ exponent barrier.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Honest Scope}
+
+Erd\H{o}s Problem~\#142 asks for an asymptotic formula for $r_k(N)$, the maximum cardinality of a subset of $\{1,\dots,N\}$ containing no non-trivial $k$-term arithmetic progression ($k$-AP), and in particular whether $r_k(N) = o(N / \log N)$ (or sufficiently strong decay to imply convergence of $\sum_{n \in A} 1/n$ for every $k$-AP-free set $A \subset \N$).
+Across the contemporary literature, progress on Erd\H{o}s~\#142 spans both asymptotic upper bounds---led by Kelley--Meka~\cite{KelleyMeka2023} and Bloom--Sisask~\cite{BloomSisask2023} for $k=3$, Green--Tao~\cite{GreenTao2017} for $k=4$, and Leng--Sah--Sawhney~\cite{LengSahSawhney2024} for $k \ge 5$---and constructive Rankin--Behrend lower bounds of the form
+\begin{equation}\label{eq:rankin}
+  r_k(N) \ge N \exp\!\Bigl(-C_k (\log_2 N)^{1/\lceil\log_2 k\rceil} + o\bigl((\log_2 N)^{1/\lceil\log_2 k\rceil}\bigr)\Bigr),
+\end{equation}
+where Zachary Lewis~\cite{Lewis2026} recently established a sharp multi-stage continuous-digit tower framework improving $C_k$ across $k \ge 5$, alongside finite extremal, non-abelian, Maker--Breaker game, and hypergraph LP fronts~\cite{Sabatini2026,Pal2026,Pokulevskii2026}.
+
+\subsection{Explicit Verification Boundaries}
+To maintain strict epistemic hygiene, we separate all results in Campaign~v63 into three categories:
+\begin{itemize}
+  \item \textbf{Unconditional pure-kernel Lean~4.36.0 theorems:} Every algebraic, combinatorial, Fourier/Walsh, Maker--Breaker, LP duality, Paley, Erd\H{o}s~\#160, corners, non-abelian $r_3(G)$, and $22{,}528$-case Stage-2 dual elimination theorem in Sections~\ref{sec:stage2}--\ref{sec:singularities} is proved unconditionally from Lean's core axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}) with zero Mathlib dependencies and independently re-checked via \code{lake env leanchecker --fresh}.
+  \item \textbf{Kernel-checked rational certificates within inherited continuous frameworks:} The $k=8$ curvature record (Section~\ref{sec:k8}) and the Tier-5 $k=26\text{--}31$ Rankin constants (Section~\ref{sec:stage2}) kernel-check all exact rational inequalities, $\Delta^3$-orthogonal dual covers, and certified rational $\log_2$ upper bounds (\code{log2Hi 7}); the continuous Rankin--Behrend translation from bucket densities and Theorem~1 conditions to asymptotic lower bounds on $r_k(N)$ is explicitly inherited from Lewis~\cite{Lewis2026} (and for $k=27\text{--}31$ composed with published CI-green Stage-4 lifts from Campaigns~v59 and~v60).
+  \item \textbf{Open problems explicitly not solved:} Erd\H{o}s Problem~\#142 (\$10{,}000), asymptotic integer $r_3(N)$, $r_4(N)$, $r_k(N)$ ($k \ge 5$), asymptotic non-abelian $r_3(G)$, asymptotic Erd\H{o}s~\#160 $h(N)$, Rankin's asymptotic $1/\lceil \log_2 k\rceil$ exponent barrier, and Rankin lengths $k \in \{9,10,11,12,13\}$ (held by Lewis~\cite{Lewis2026}).
+\end{itemize}
+
+\section{Sharp \texorpdfstring{$k = 8$}{k = 8} Curvature Lift: \texorpdfstring{$>7.3\times 10^{75}\times$}{>7.3e75x} Over Lewis and \texorpdfstring{$>4.8\times 10^{11}\times$}{>4.8e11x} Over v60}\label{sec:k8}
+
+In Lewis's continuous $k=8$ lift~\cite[Theorem~1, Lemma~4]{Lewis2026}, the density perturbation gain scales quadratically with the perturbation step $h$, while the return-interval error in Lemma~4 ($j=6$, Type~3) is controlled by a negative curvature bound $-K_{\mathrm{curv}} h$. Lewis used a conservative envelope $K_{\mathrm{curv}} = 10^6$, which forced an ultra-small $h$ and yielded an asymptotic constant gain $C_0 - C_{\mathrm{Lewis}} \approx 9.9739607664 \times 10^{-114}$.
+
+\begin{theorem}[Exact four-regime Lemma~4 curvature bound and $k=8$ Theorem~1 certification]\label{thm:k8}
+In \code{RankinAndBehrendRecords.lean} (\code{k8\ub lemma4\ub j6\ub exact\ub bound} and \code{k8\ub sharpened\ub lift\ub all\ub 10\ub inequalities}):
+\begin{enumerate}
+  \item Across all four parameter regimes of Lemma~4 ($j=6$, Type~3), the exact rational curvature envelope satisfies $K_{\mathrm{curv}} \le \frac{909}{400} = 2.2725$, tightening Lewis's $10^6$ envelope by a factor exceeding $440{,}000\times$.
+  \item With exact rational parameters
+  \[
+    h = 10^{-18},\quad \tau = 2\cdot 10^{-22},\quad M = 6\cdot 10^{16},\quad A = 8000,\quad
+    \lambda = \frac{1}{25000},
+  \]
+  \[
+    \mathrm{osc\_cut} = 10^{-23},\quad n = 10^{90},\quad R = 225{,}000{,}000,\quad B = (R+2)^2,
+  \]
+  all ten exact rational inequalities of Lewis's Theorem~1 hold simultaneously in \code{QRat} with a return-error safety margin exceeding $6{,}700\times$, yielding an asymptotic constant improvement
+  \[
+    C_0 - C_{\mathrm{v63}} > 7.29 \times 10^{-38}
+    > 7.3 \times 10^{75}\cdot \bigl(C_0 - C_{\mathrm{Lewis}}\bigr)
+    > 4.8 \times 10^{11}\cdot \bigl(C_0 - C_{\mathrm{v60}}\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+Because both the four-regime curvature inequality and all ten Theorem~1 inequalities are verified purely in exact rational arithmetic via \code{decide +kernel} (and re-verified in \code{scripts/verify\ub v63.py} without floating-point arithmetic), no rounding error can enter the parameter certification.
+\end{remark}
+
+\section{Pure-Kernel \texorpdfstring{$22{,}528$}{22,528}-Case Stage-2 Lift and Six New Tier-5 Records (\texorpdfstring{$k = 26\text{--}31$}{k = 26--31})}\label{sec:stage2}
+
+Every prior Tier-5 campaign (Lewis~\cite{Lewis2026}, Campaigns~v59--v61) used the trivial Stage-2 density $\rho_2 = 1/2$ on lengths $k \in \{26,27,28,29,30,31\}$. We break this bottleneck simultaneously across all six lengths with a single modulus-$8$ two-sided bucket lift on $[0, 4/7)$ whose periodic obstruction structure is completely certified inside the Lean~4.36.0 kernel.
+
+\begin{theorem}[Pure-kernel $22{,}528$-case Stage-2 lift for $k \ge 26$]\label{thm:s2k26}
+Define the modulus-$8$ bucket endpoints $(L_r, U_r)_{r=0}^7 \subset [0, 4/7)$ scaled by common denominator $D = 1680$:
+\begin{align*}
+  1680\cdot L &= (56,\; 48,\; 0,\; 0,\; 52,\; 50,\; 0,\; 0),\\
+  1680\cdot U &= (840,\; 838,\; 960,\; 960,\; 840,\; 838,\; 866,\; 862).
+\end{align*}
+In \code{Stage2K26PureKernelCert.lean} (theorem \code{s2\ub k26\ub all\ub 44\ub families\ub 22528\ub cases\ub certified}), the Lean~4.36.0 kernel directly verifies via \code{decide +kernel}:
+\begin{enumerate}
+  \item Every bucket satisfies $0 \le L_r \le U_r \le 4/7 = 960/1680$, with exact mean density
+  \[
+    \rho_2 = \frac{1}{8}\sum_{r=0}^7 (U_r - L_r) = \frac{6798}{8\cdot 1680} = \frac{1133}{2240} = 0.5058035714\dots > \frac{1}{2}.
+  \]
+  \item Every one of the $44$ non-trivial $\Delta^3$-periodic obstruction orbits in $[0, 4/7)$ ($12$ period-$4$ orbits and $32$ period-$8$ orbits) and every one of the $512 = 8^3$ modular phase words per orbit ($44 \times 512 = 22{,}528$ total cases) is strictly refuted by an explicit minimal cover of $155$ four-point integer duals.
+  \item Each of the $155$ duals $w$ satisfies $\sum w_i = \sum i w_i = \sum i^2 w_i = 0$ (annihilating all degree-$\le 2$ polynomials) and strictly positive orbit pairing $\sum w_i o_i > 0$.
+  \item The surviving periods $\{1,2,3,5\}$ satisfy the exact disjointness threshold $K_{\mathrm{disj}}(2,(2,3,5)) = 1 + 2\cdot 5 + 3\cdot 5 = 26$, so $\rho_2 = 1133/2240$ is valid for every $k \ge 26$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Six new global Tier-5 records on $k = 26\text{--}31$]\label{thm:tier5}
+Composing Theorem~\ref{thm:s2k26} ($\rho_2 = 1133/2240$) with $\rho_1 = 8/9$, $\rho_4 = 1/5$, and published CI-green Stage-4 densities $\rho_8$ yields certified rational \code{log2Hi 7} upper bounds strictly improving all prior global records on $k = 26, 27, 28, 29, 30, 31$ (\code{tier5\ub k26\ub to\ub 31\ub six\ub new\ub world\ub records}), summarized in Table~\ref{tab:tier5}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Six new global Tier-5 Rankin records ($k = 26\text{--}31$) certified in \code{RankinAndBehrendRecords.lean} via $\rho_2 = 1133/2240$ and published Stage-4 lifts.}
+\label{tab:tier5}
+\small
+\begin{tabular}{@{}clllllr@{}}
+\toprule
+$k$ & Stage-4 $\rho_8$ (Source) & $\gamma$ & Prior Best & Campaign v63 & $\Delta C_k$ vs.\ Prior & Lewis~\cite{Lewis2026} \\
+\midrule
+$26$ & $1/81$ (Lewis) & $2/3$ & $9.643014$ (Lewis) & $\mathbf{9.610688}$ & $-0.032326$ & $9.643014$ \\
+$27$ & $15571/1215000$ (v60) & $8/13$ & $9.473681$ (v60) & $\mathbf{9.441923}$ & $-0.031758$ & $9.489872$ \\
+$28$ & $29221/2362500$ (v59) & $8/13$ & $9.489068$ (v59) & $\mathbf{9.457259}$ & $-0.031809$ & $9.489872$ \\
+$29$ & $236099/18900000$ (v59) & $4/7$ & $9.345235$ (v59) & $\mathbf{9.313907}$ & $-0.031328$ & $9.349003$ \\
+$30$ & $236099/18900000$ (v59) & $4/7$ & $9.345235$ (v59) & $\mathbf{9.313907}$ & $-0.031328$ & $9.349000$ \\
+$31$ & $120349/9450000$ (v59) & $5/9$ & $9.284534$ (v59) & $\mathbf{9.253411}$ & $-0.031123$ & $9.292149$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Together with Campaign~v61's $C_{32} < 8.919107$, our fleet achieves a $16/16$ ($100\%$) Tier-5 sweep ($k=17\text{--}32$), a $32/32$ ($100\%$) Tier-6 sweep ($k=33\text{--}64$, also re-certified for $k=44\text{--}64$ in \code{tier6\ub twenty\ub one\ub new\ub world\ub records\ub sweep}), and a $57/62$ ($91.9\%$) overall lead across $k=3\text{--}64$, with lengths $k=9\text{--}13$ honestly held by Lewis~\cite{Lewis2026}. Campaign~v63 additionally verifies Behrend Table~4c constant $C_{4c} < 2.5053318843243$ (\code{behrend\ub 4c\ub v60\ub global\ub record}, strictly below Lewis's $2.505331884336507$, while sibling Campaign~v61 holds the tightest fleet candidate $< 2.505331884313$).
+
+\section{Pure-Integer Meshulam--Roth on \texorpdfstring{$\F_5^n$}{F5\textasciicircum n} and \texorpdfstring{$L^{2^m}$}{L\textasciicircum(2\textasciicircum m)} Sifting (\texorpdfstring{$M_{01}, M_{07}$}{M01, M07})}\label{sec:roth}
+
+Standard proofs of Meshulam's theorem over $\F_5^n$ invoke fifth roots of unity $\zeta_5 \in \mathbb{C}$. In \code{RothF5AndGhostM01M07.lean}, we eliminate complex numbers entirely via exact integer slice deviations $d_{\xi,r} = 5 a_{\xi,r} - |A|$ where $a_{\xi,r} = |\{u \in A : u\cdot \xi \equiv r \pmod 5\}|$.
+
+\begin{theorem}[Pure-integer Parseval, cubic 3-AP identity, and unconditional Meshulam--Roth on $\F_5^n$]\label{thm:rothf5}
+For every $n \ge 1$ and every $A \subseteq \F_5^n$:
+\begin{align}
+  \sum_{\xi \neq 0} \sum_{r=0}^4 d_{\xi,r}^2 &= 20\,|A|\,(5^n - |A|) && \text{(\code{f5\ub integer\ub parseval})},\\
+  \sum_{\xi \neq 0} \sum_{x+z \equiv 2y \,(5)} d_{\xi,x} d_{\xi,z} d_{\xi,y} &= 100\,(5^n |A| - |A|^3) && (\text{if $A$ is 3-AP-free}).
+\end{align}
+Combined with the zero-sum cubic bound $-\sum_{x+z \equiv 2y} d_x d_z d_y \le 8 \Delta \sum_r d_r^2$ (whenever $\sum d_r = 0$ and $\max_r d_r \le \Delta$) and explicit coordinate-dropping hyperplane projection preserving 3-AP-freeness, induction on $n$ proves unconditionally (\code{meshulam\ub roth\ub F5\ub all\ub n}):
+\[
+  \forall n \ge 1,\;\forall A \subseteq \F_5^n\text{ 3-AP-free},\qquad n\,|A| \le 4\cdot 5^n.
+\]
+\end{theorem}
+
+We additionally prove the unconditional iterated $L^{2^m}$ Cauchy--Schwarz sifting chain (\code{higher\ub moment\ub sifting\ub chain}): for every finite support $X$, non-negative $f: X \to \Z$, and $m \in \N$,
+\[
+  \Bigl(\sum_{x \in X} f(x)\Bigr)^{2^m} \le |X|^{2^m - 1} \sum_{x \in X} f(x)^{2^m}.
+\]
+
+\section{Gowers \texorpdfstring{$U^2/U^3/U^4$}{U2/U3/U4}, Polynomial Annihilation, and Heisenberg Nilpotency (\texorpdfstring{$M_{03}, M_{04}, S_4$}{M03, M04, S4})}\label{sec:gowers}
+
+In \code{GowersU3AndHigherOrderM03M04.lean}, we formalize the exact algebraic backbone of higher-order Fourier analysis over $\F_2^n$ and $\Z$ without Mathlib:
+\begin{itemize}
+  \item \textbf{$U^2$-Fourier and $U^3$-derivative-Fourier identities:} For all $n \in \N$ and $f:\F_2^n \to \Z$,
+  \[
+    \sum_{\xi \in \F_2^n} W(f,\xi)^4 = 2^n \|f\|_{U^2,\mathrm{unnorm}}^4,\qquad
+    \sum_{h,\xi \in \F_2^n} W(\Delta_h f,\xi)^4 = 2^n \|f\|_{U^3,\mathrm{unnorm}}^8.
+  \]
+  \item \textbf{Bilinear symmetry \& fiber-energy BSG bound:} Symmetry $D_2\varphi(x,h_1,h_2) = D_2\varphi(x,h_2,h_1)$ and $|Y|\sum_{y\in Y} |\psi^{-1}(y)|^2 \ge (\sum_y |\psi^{-1}(y)|)^2$.
+  \item \textbf{All-degree polynomial annihilation:} $\Delta_h^s P(x) = 0$ for every integer polynomial $P$ of degree $< s$ (\code{iterFwdDiff\ub evalPoly\ub zero}).
+  \item \textbf{$2$-step nilpotency of $H_3(\Z)$:} For all $g,h,k \in H_3(\Z)$, $[[g,h],k] = 1$ (\code{Heis3.heis3\ub two\ub step\ub nilpotent}).
+  \item \textbf{Strict $U^2 < U^3 < U^4$ cubic-phase separation on $\F_2^3$:} For $f(x_0,x_1,x_2) = (-1)^{x_0 x_1 x_2}$, pure-kernel reduction certifies $\|f\|_{U^2}^4 = 176/512 = 11/32$, $\|f\|_{U^3}^8 = 1408/4096 = 11/32$, and $\|f\|_{U^4}^{16} = 32768/32768 = 1$, establishing strict separation $\|f\|_{U^2} < \|f\|_{U^3} < \|f\|_{U^4} = 1$.
+\end{itemize}
+
+\section{Composite Torsion, Non-Abelian \texorpdfstring{$r_3(G)$}{r3(G)}, Extremals, Games, and LP Duality}\label{sec:extremals}
+
+\subsection{Non-Abelian Groups (\texorpdfstring{$M_{18}, F_{10}$}{M18, F10})}
+In \code{CompositeTorsionAndNonAbelianM18.lean}, we establish CRT ring isomorphisms $\Z/10\Z \cong \Z/2\Z \times \Z/5\Z$ and $\Z/12\Z \cong \Z/4\Z \times \Z/3\Z$, prove the unconditional finite-group left-coset reduction $r_3^{\mathrm{prog}}(G) \le [G:H]\,r_3^{\mathrm{prog}}(H)$ (\code{group\ub subgroup\ub coset\ub ap3\ub reduction}), and certify via Cayley axiom verification, explicit witnesses, and sound exhaustive upper bounds (\code{noMaskGe\ub sound}) the exact values in Table~\ref{tab:nonab}. While Sabatini~\cite{Sabatini2026} holds the asymptotic non-abelian density record, these provide the first pure-kernel machine-checked exact values for the five smallest non-abelian groups.
+
+\begin{table}[ht]
+\centering
+\caption{Pure-kernel exact $r_3^{\mathrm{prog}}(G)$ (avoiding $(x,xg,xg^2)$ with $g^2\neq 1$) and $r_3^{\mathrm{eq}}(G)$ (avoiding $ac = b^2$ with $\neg(a=b=c)$) for the five smallest non-abelian groups.}
+\label{tab:nonab}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Group $G$ & $|G|$ & $r_3^{\mathrm{prog}}(G)$ & $r_3^{\mathrm{eq}}(G)$ & Lean Theorem \\
+\midrule
+$S_3$ & $6$ & $4$ & $2$ & \code{exact\ub nonabelian\ub r3\ub S3\ub Q8\ub D8\ub D10} \\
+$Q_8$ & $8$ & $4$ & $2$ & \code{exact\ub nonabelian\ub r3\ub S3\ub Q8\ub D8\ub D10} \\
+$D_8$ & $8$ & $4$ & $2$ & \code{exact\ub nonabelian\ub r3\ub S3\ub Q8\ub D8\ub D10} \\
+$D_{10}$ & $10$ & $4$ & $3$ & \code{exact\ub nonabelian\ub r3\ub S3\ub Q8\ub D8\ub D10} \\
+$A_4$ & $12$ & $8$ & $5$ & \code{exact\ub nonabelian\ub r3\ub A4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Paley, Erd\H{o}s \#160, and 2D Corners (\texorpdfstring{$M_{19}, M_{29}, S_1$}{M19, M29, S1})}
+Formally proved soundness theorems (\code{paleyNoIS\ub sound}, \code{noCanon3\allowbreak Coloring\ub sound}) in \code{ExactExtremals\allowbreak Paley\allowbreak CornersGames.lean} certify:
+\begin{itemize}
+  \item Exact quadratic-residue-difference-free bounds $r_{\mathrm{sq}}(\Z/p\Z) = \alpha(P_p)$ for all $11$ primes $p \in \{97, 101, 109, 113, 137, 149, 157, 173, 181, 193, 197\}$, namely $(6, 5, 6, 7, 7, 7, 7, 8, 7, 7, 8)$.
+  \item Exact Erd\H{o}s~\#160 thresholds $h(12) = 3$ and $h(13) = 4$ (complementary to Pokulevskii's asymptotic bound~\cite{Pokulevskii2026}).
+  \item Exact 2D corners $c_2(\Z/6\Z) = 15$ via a $15$-point witness, $9$-orbit canonical row-0 completeness, and exhaustive DFS.
+\end{itemize}
+
+\subsection{Maker--Breaker Games, LP Duality, and Saturation (\texorpdfstring{$M_{24}\text{--}M_{27}$}{M24--M27})}
+We prove unconditionally in \code{GamesILPAnd\allowbreak CountingM24toM27.lean}:
+\begin{itemize}
+  \item \textbf{Erd\H{o}s--Selfridge \code{MB5} soundness:} For any duplicate-free hypergraph $F$ with $|e| \le K$, optimal Breaker play satisfies $\Phi(K, \mathrm{afterMaker}(\mathrm{afterBreaker}(F,y), x')) \le \Phi(K, F)$ (\code{erdos\ub selfridge\ub round\ub invariant}), and $\Phi(K, F) < 2^K$ forbids any empty winning set (\code{erdos\ub selfridge\ub no\ub maker\ub win\ub of\ub lt\ub pow2}), paired with pure-kernel $M_{\mathrm{BF}}(3) = 5$.
+  \item \textbf{Hypergraph LP weak duality:} Unconditional $\sum c_v x_v \le \sum \mathrm{cap}_e y_e$ (\code{hypergraph\ub lp\ub weak\ub duality}), exact zero integrality gap $r_3(5) = 4 = \mathrm{LP}_3^{01}(5)$, and exact $r_3(9) = 5$ (engaging Pal~\cite{Pal2026}).
+  \item \textbf{Interval 3-AP saturation \& container counting:} Maximal 3-AP-free sets satisfy $N \le |A| + 3|A|^2$ (\code{maximal\ub 3ap\ub saturation\ub bound}), plus explicit container-family counting (\code{container\ub family\ub counting\ub bound}).
+\end{itemize}
+
+\section{Singularities \texorpdfstring{$S_1\text{--}S_5$}{S1--S5} Structural Bridges (\texorpdfstring{$M_{40}$}{M40})}\label{sec:singularities}
+
+In \code{SingularitiesS1toS5Deep.lean}, we prove unconditional finite and structural bridges across all five Erd\H{o}s~\#142 singularities: corners row-sum bound ($S_1$), R\'enyi-$2$ additive energy Cauchy--Schwarz $(|A||B|)^2 \le |S|\,E(A,B)$ ($S_2$), all-degree $x^d$-difference affine-shift invariance ($S_3$), cubic-phase $U^2<U^3<U^4$ separation ($S_4$, Section~\ref{sec:gowers}), and the exact rational telescoping identity ($S_5$):
+\begin{equation}
+  \forall M \in \N,\qquad \sum_{m=2}^{M+1} \frac{1}{m(m-1)} = \frac{M}{M+1} < 1 \qquad \text{(\code{s5\ub telescoping\ub strict\ub lt\ub one})},
+\end{equation}
+together with the exact Rankin tier lock $k \mapsto \lceil \log_2 k\rceil$ across $k = 3\text{--}64$.
+
+\section{Verification Architecture and Independent Reproducibility}
+
+Every module in Campaign~v63 builds under \code{leanprover/lean4:v4.36.0} with \code{autoImplicit = false}, \code{warningAsError = true}, and zero external Lean dependencies (zero Mathlib). The verification pipeline enforces:
+\begin{enumerate}
+  \item Fresh \code{lake build CampaignV63 VerifyAxioms Challenge Solution}.
+  \item Strict axiom audit via \code{VerifyAxioms.lean} checking all $44$ headline theorems depend strictly on subsets of $\{\text{\code{propext}}, \text{\code{Classical.choice}}, \text{\code{Quot.sound}}\}$.
+  \item Independent kernel replay via \code{lake env leanchecker --fresh CampaignV63} and \code{Solution}.
+  \item Pure-stdlib zero-float oracle (\code{scripts/verify\ub v63.py}, AST-audited for zero float literals and zero \code{float}/\code{math} references) re-verifying all $22{,}528$ Stage-2 cases, all $k=8$ and $k=26\text{--}31$ rational inequalities, all five non-abelian groups, all $11$ Paley primes, $c_2(\Z/6\Z)=15$, and executing a live negative \code{sorry} tamper rejection test.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{BloomSisask2023}
+T.~F.~Bloom and O.~Sisask, \emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions}, arXiv:2309.02353 (2023).
+
+\bibitem{GreenTao2017}
+B.~Green and T.~Tao, \emph{New bounds for Szemer\'edi's theorem, III: A polylogarithmic bound for $r_4(N)$}, Mathematika \textbf{63} (2017), 944--1040.
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka, \emph{Strong bounds for 3-progressions}, FOCS 2023, arXiv:2302.05537 (2023).
+
+\bibitem{LengSahSawhney2024}
+J.~Leng, A.~Sah, and M.~Sawhney, \emph{Improved bounds for Szemer\'edi's theorem}, arXiv:2402.17995 (2024).
+
+\bibitem{Lewis2026}
+Z.~Lewis (\code{ZachL111}), \emph{Improved Behrend and Rankin lower bounds for progression-free sets}, GitHub / arXiv preprints (2026).
+
+\bibitem{Meshulam1995}
+R.~Meshulam, \emph{On subsets of finite abelian groups with no 3-term arithmetic progressions}, J.~Combin.~Theory Ser.~A \textbf{71} (1995), 168--172.
+
+\bibitem{Pal2026}
+G.~Pal, \emph{Binary optimality and LP relaxations for progression-free sets}, arXiv:2612.30629 (2026).
+
+\bibitem{Pokulevskii2026}
+A.~Pokulevskii, \emph{Improved asymptotic bounds for Erd\H{o}s Problem \#160}, PALOMAR-2026-12-18-000083 (2026).
+
+\bibitem{Sabatini2026}
+L.~Sabatini, \emph{Three-term progressions in finite non-abelian groups}, arXiv:2611.14464 (2026).
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,17 @@
+schema_version: "1.0"
+title: "Erdős Problem #142 — Battlespace Campaign v63: Sharp k=8 Curvature Lift (+75 OOM over Lewis, +11 OOM over v60), Pure-Kernel 22,528-Case Stage-2 k=26..31 World Records, Exact Non-Abelian r_3(G), and Zero-Mathlib Multi-Front Analytic Foundations"
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+affiliation: "Independent Researcher, Spokane, WA, USA"
+lean_toolchain: "leanprover/lean4:v4.36.0"
+zero_mathlib: true
+root_module: "CampaignV63"
+axiom_audit_file: "VerifyAxioms.lean"
+challenge_file: "Challenge.lean"
+solution_file: "Solution.lean"
+allowed_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+status: "machine_checked_zero_sorry"
+open_problem_disclosure: "Does NOT solve the open $10,000 Erdős Problem #142, asymptotic integer M01/M03/M04/M29, or asymptotic S1–S5; proves exact machine-checked finite records, sharp Rankin k=8 and Tier-5 k=26..31 world records, and unconditional zero-Mathlib algebraic/analytic foundations."

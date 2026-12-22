@@ -1,0 +1,25 @@
+{
+  "title": "Erdős Problem #142 — Battlespace Campaign v63: Sharp k=8 Curvature Lift, Pure-Kernel 22,528-Case Stage-2 k=26..31 World Records, Exact Non-Abelian r_3(G), and Zero-Mathlib Multi-Front Analytic Foundations",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "publication_date": "2026-12-22",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "keywords": [
+    "Erdos Problem 142",
+    "Rankin lower bounds",
+    "Behrend construction",
+    "Meshulam-Roth theorem",
+    "Gowers norms",
+    "Non-abelian arithmetic progressions",
+    "Lean 4",
+    "Zero-Mathlib formal verification"
+  ],
+  "notes": "Zero-Mathlib Lean 4.36.0 machine-checked library (0 sorry, 0 admit, 0 native_decide, 0 custom axioms, leanchecker --fresh passed) paired with an independent zero-float Python oracle and AMS-LaTeX monograph. AI-assisted proof engineering and drafting under human supervision; does not solve open Erdős Problem #142 ($10,000)."
+}

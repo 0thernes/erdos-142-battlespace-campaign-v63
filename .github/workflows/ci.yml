@@ -1,0 +1,30 @@
+name: Lean 4.36.0 Zero-Mathlib & Zero-Float CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.36.0 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          $HOME/.elan/bin/elan toolchain install "$(cat lean-toolchain)"
+
+      - name: Verify SHA-256 manifest (if present)
+        run: |
+          if [ -f CHECKSUMS.sha256 ]; then
+            sha256sum --strict -c CHECKSUMS.sha256
+          fi
+
+      - name: Run zero-float Python oracle + Lean build + VerifyAxioms + leanchecker --fresh + tamper check
+        run: |
+          python3 -I -B scripts/verify_v63.py --with-lean

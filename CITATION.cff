@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, certificates, or monograph, please cite it as below."
+title: "Erdős Problem #142 — Battlespace Campaign v63: Sharp k=8 Curvature Lift, Pure-Kernel 22,528-Case Stage-2 k=26..31 World Records, Exact Non-Abelian r_3(G), and Zero-Mathlib Multi-Front Analytic Foundations"
+version: "1.0.0"
+date-released: "2026-12-22"
+license: "Apache-2.0"
+repository-code: "https://github.com/0thernes/erdos-142-battlespace-campaign-v63"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+keywords:
+  - "Erdos Problem 142"
+  - "Rankin lower bounds"
+  - "Behrend construction"
+  - "Meshulam-Roth theorem"
+  - "Gowers uniformity norms"
+  - "Non-abelian progressions"
+  - "Lean 4"
+  - "Formal verification"

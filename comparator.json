@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "campaign": "erdos-142-battlespace-campaign-v63",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "forbid_sorry": true,
+  "forbid_native_decide": true,
+  "zero_mathlib": true,
+  "required_declarations": [
+    "PalomarV63.solution_k8_record",
+    "PalomarV63.solution_tier5_k26_to_31_six_records",
+    "PalomarV63.solution_meshulam_roth_f5",
+    "PalomarV63.solution_u3_derivative_fourier",
+    "PalomarV63.solution_heisenberg_two_step_nilpotent",
+    "PalomarV63.solution_erdos_selfridge_mb5",
+    "PalomarV63.solution_s5_telescoping_strict"
+  ]
+}
